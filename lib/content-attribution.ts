@@ -1,3 +1,5 @@
+import { cloudMeasurementEnabled } from './cloud-measurement'
+
 const ENDPOINT = 'https://hooklite.vercel.app/api/attribution/content-landing'
 const CONTEXT_KEYS = [
   'cie_content_id', 'cie_iteration_id', 'cie_campaign_id', 'cie_experiment_id',
@@ -50,7 +52,7 @@ export function trackContentLanding(path: string): Promise<boolean> {
   const body = parseContentAttribution(window.location.href || path, window.location.origin)
   // Remove even malformed capabilities before analytics or outbound navigation.
   scrubProof()
-  if (!body) return Promise.resolve(false)
+  if (!cloudMeasurementEnabled || !body) return Promise.resolve(false)
   const click = body.context.cie_click_id
   const storageKey = 'dupreeops:content-landing:' + click
   try {

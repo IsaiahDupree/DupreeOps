@@ -3,6 +3,7 @@ import {
   trackStoryPageView,
 } from './story-attribution'
 import { redactContentProof, trackContentLanding } from './content-attribution'
+import { cloudMeasurementEnabled } from './cloud-measurement'
 
 type EventName =
   | 'page_view'
@@ -25,7 +26,7 @@ declare global {
 }
 
 const CONSENT_KEY = 'dupreeops.analytics-consent.v1'
-const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+const measurementId = cloudMeasurementEnabled ? process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID : undefined
 let scriptLoading = false
 let scriptLoaded = false
 let gaConfigured = false

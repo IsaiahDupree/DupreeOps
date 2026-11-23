@@ -4,6 +4,7 @@ import type { AppProps } from 'next/app'
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { trackPageView } from '@/lib/analytics'
+import { cloudMeasurementEnabled } from '@/lib/cloud-measurement'
 import AnalyticsConsentManager from '@/components/AnalyticsConsentManager'
 import { Space_Grotesk } from 'next/font/google'
 
@@ -37,7 +38,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Component {...pageProps} />
       <nav aria-label="Practical guides" style={{textAlign:"center",padding:"24px"}}><a href="/learn">Guides and practical articles</a></nav>
       <AnalyticsConsentManager />
-      <PortfolioAnalyticsScript id="portfolio-analytics-v1" src="https://isaiahdupreeapps.com/assets/portfolio-analytics-v1.js" data-site="dupreeops-com" strategy="afterInteractive" />
+      {cloudMeasurementEnabled && <PortfolioAnalyticsScript id="portfolio-analytics-v1" src="https://isaiahdupreeapps.com/assets/portfolio-analytics-v1.js" data-site="dupreeops-com" strategy="afterInteractive" />}
     </div>
   )
 }

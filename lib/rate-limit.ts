@@ -10,6 +10,7 @@ interface RateLimitEntry {
 type RateLimitStore = Map<string, RateLimitEntry>
 
 const store: RateLimitStore = new Map()
+let nextCleanupAt = 0
 
 // Configuration
 const CONFIG = {
@@ -41,6 +42,10 @@ export function checkRateLimit(
 ): { allowed: boolean; remaining: number; resetAt: number } {
   const now = Date.now()
   const config = CONFIG[type]
+  if (now >= nextCleanupAt) {
+    cleanupRateLimitStore()
+    nextCleanupAt = now + 5 * 60 * 1000
+  }
 
   // Get or create entry
   let entry = store.get(key)
@@ -85,15 +90,4 @@ export function cleanupRateLimitStore() {
       store.delete(key)
     }
   })
-}
-
-// Cleanup every 5 minutes
-if (typeof global !== 'undefined' && !global._rateLimitCleanupInterval) {
-  global._rateLimitCleanupInterval = setInterval(() => {
-    cleanupRateLimitStore()
-  }, 5 * 60 * 1000)
-}
-
-declare global {
-  var _rateLimitCleanupInterval: NodeJS.Timer | undefined
 }

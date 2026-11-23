@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { cloudMeasurementEnabled } from '@/lib/cloud-measurement'
 import {
   hasAnalyticsConsent,
   hasAnalyticsConsentChoice,
@@ -28,7 +29,7 @@ export default function AnalyticsConsentManager() {
     }
   }, [])
 
-  if (!visible) return null
+  if (!cloudMeasurementEnabled || !visible) return null
 
   return (
     <aside

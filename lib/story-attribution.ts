@@ -1,3 +1,5 @@
+import { cloudMeasurementEnabled } from './cloud-measurement'
+
 const DEFAULT_STORY_EVENT_URL =
   'https://airtime-cloud-isaiahduprees-projects.vercel.app/api/story-page-view'
 
@@ -146,7 +148,7 @@ async function postStoryPageView(
  * Failed or unconfirmed requests retain the same visit ID and may be retried.
  */
 export function trackStoryPageView(path: string): Promise<boolean> {
-  if (typeof window === 'undefined') return Promise.resolve(false)
+  if (typeof window === 'undefined' || !cloudMeasurementEnabled) return Promise.resolve(false)
 
   const attribution = parseStoryAttribution(path)
   if (!attribution) return Promise.resolve(false)
