@@ -42,7 +42,9 @@ export default function SmsPolicy() {
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-white/90 p-4 sm:p-5 md:p-6 dark:border-slate-800 dark:bg-slate-900/70">
-            <AsciiHeading label="SMS MESSAGING POLICY" />
+            <h1 className="inline-block border-4 border-double border-current px-2 py-1 text-xs md:text-sm leading-snug text-emerald-700 dark:text-emerald-400 font-mono">
+              SMS MESSAGING POLICY
+            </h1>
 
             <div className="mt-4 sm:mt-6 space-y-4 sm:space-y-5 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
               <div>
