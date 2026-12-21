@@ -6,4 +6,3 @@ Disallow: /api/
 Disallow: /tiktok-demo
 
 Sitemap: https://www.dupreeops.com/sitemap.xml
-Sitemap: https://www.dupreeops.com/learn/sitemap.xml

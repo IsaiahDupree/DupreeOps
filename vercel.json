@@ -4,12 +4,23 @@
   "framework": "nextjs",
   "rewrites": [
     {
-      "source": "/learn",
-      "destination": "https://authority-os-iota.vercel.app/api/editorial/public/dupreeops"
-    },
-    {
       "source": "/learn/:path*",
       "destination": "https://authority-os-iota.vercel.app/api/editorial/public/dupreeops/:path*"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  },
+  "redirects": [
+    {
+      "source": "/learn/sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": false
+    },
+    {
+      "source": "/learn",
+      "destination": "/services",
+      "permanent": false
     }
   ]
 }
